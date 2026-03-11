@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS.GG — Gaming Culture, News & Reviews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-ticker">
+    <div class="topbar-ticker-inner" id="ticker"></div>
+  </div>
+  <div class="topbar-right">
+    <a href="#">Newsletter</a>
+    <a href="#">RSS</a>
+    <a href="#">Login</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">NEXUS<em>.GG</em></a>
+    <nav>
+      <button class="nav-link active" onclick="goPage('home',this)">Home</button>
+      <button class="nav-link" onclick="goPage('news',this)">News</button>
+      <button class="nav-link" onclick="goPage('forum',this)">Forum</button>
+      <button class="nav-link" onclick="goPage('leaderboard',this)">Leaderboard</button>
+      <button class="nav-link play" onclick="goPage('play',this)">▶ Play</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ══════ HOME ══════ -->
+<div id="page-home" class="page active">
+
+  <!-- LIQUID ETHER HERO -->
+  <div class="liquid-hero" style="cursor:pointer" onclick="openArticle(1)">
+    <div id="liquidCanvas"></div>
+    <div class="hero-hint"><div class="hint-dot"></div>Move cursor to interact</div>
+    <div class="hero-content-overlay">
+      <div class="hero-eyebrow">
+        <span class="cat-pill default">Featured</span>
+        <span class="hero-eyebrow-time">Staff Picks · Updated daily</span>
+      </div>
+      <h1 class="hero-headline">The Best Games of 2025 So Far, Ranked by Our Staff</h1>
+      <p class="hero-dek">From breakout indie darlings to triple-A juggernauts, we've played everything so you don't have to.</p>
+      <div class="hero-byline">by <strong>Alex Chen</strong> · 2 hours ago · 8 min read · 42 comments</div>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+    <div class="two-col">
+      <div>
+        <div class="section-head">
+          <span class="section-head-label">Latest Stories</span>
+          <a class="section-head-link" onclick="goPage('news',document.querySelector('[onclick*=news]'))">All Stories →</a>
+        </div>
+        <div id="homeArticles"></div>
+      </div>
+      <div>
+        <div class="ad-unit">Advertisement</div>
+        <div class="sidebar-widget">
+          <div class="sidebar-widget-head red">🔥 Trending Now</div>
+          <div id="trendingList"></div>
+        </div>
+        <div class="sidebar-widget">
+          <div class="sidebar-widget-head">🎮 Play Mini-Games</div>
+          <div style="padding:1rem">
+            <p style="font-size:0.8rem;color:var(--muted);line-height:1.5;margin-bottom:0.75rem">Challenge yourself and compete on the leaderboard — powered by fluid simulation.</p>
+            <button class="btn-ink" onclick="goPage('play',document.querySelector('.nav-link.play'))">Play Now →</button>
+          </div>
+        </div>
+        <div class="sidebar-widget">
+          <div class="sidebar-widget-head">⭐ Review Scores</div>
+          <div id="reviewScores"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <span class="section-head-label">Esports</span>
+      <a class="section-head-link" onclick="goPage('news',document.querySelector('[onclick*=news]'))">More →</a>
+    </div>
+    <div class="wide-grid" id="esportsGrid"></div>
+
+    <div class="section-head">
+      <span class="section-head-label">Reviews</span>
+      <a class="section-head-link" onclick="goPage('news',document.querySelector('[onclick*=news]'))">More →</a>
+    </div>
+    <div class="wide-grid" id="reviewsGrid"></div>
+  </div>
+</div>
+
+<!-- ══════ NEWS ══════ -->
+<div id="page-news" class="page">
+  <div class="news-wrap">
+    <div class="cat-filter">
+      <button class="cfb active" onclick="filterNews('all',this)">All</button>
+      <button class="cfb" onclick="filterNews('reviews',this)">Reviews</button>
+      <button class="cfb" onclick="filterNews('updates',this)">Updates</button>
+      <button class="cfb" onclick="filterNews('esports',this)">Esports</button>
+      <button class="cfb" onclick="filterNews('trending',this)">Trending</button>
+    </div>
+    <div class="news-layout">
+      <div id="newsFeed"></div>
+      <div>
+        <div class="sidebar-widget">
+          <div class="sidebar-widget-head">Most Read</div>
+          <div id="mostRead"></div>
+        </div>
+        <div class="sidebar-widget" style="margin-top:1.5rem">
+          <div class="sidebar-widget-head red">Premium</div>
+          <div style="padding:1rem">
+            <p style="font-size:0.78rem;color:var(--muted);line-height:1.5;margin-bottom:0.75rem">Unlock in-depth reviews, exclusive interviews &amp; early access.</p>
+            <button class="btn-ink" style="background:var(--gold);border-color:var(--gold)">Upgrade — ₹299/mo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PLAY ══════ -->
+<div id="page-play" class="page">
+  <div class="play-wrap">
+
+    <!-- Mini liquid banner for play page -->
+    <div class="play-hero">
+      <div id="liquidPlay"></div>
+      <div class="play-hero-text">
+        <div class="play-hero-title">Mini <em>Games</em></div>
+        <div class="play-hero-sub">Play, score, and climb the leaderboard.</div>
+      </div>
+    </div>
+
+    <div class="game-selector">
+      <div class="gsc active" onclick="switchGame('ttt',this)">
+        <div class="gsc-icon">⭕</div>
+        <div class="gsc-name">Tic Tac Toe</div>
+        <div class="gsc-desc">2-player classic</div>
+      </div>
+      <div class="gsc" onclick="switchGame('reaction',this)">
+        <div class="gsc-icon">⚡</div>
+        <div class="gsc-name">Reaction Test</div>
+        <div class="gsc-desc">How fast are you?</div>
+      </div>
+      <div class="gsc" onclick="switchGame('memory',this)">
+        <div class="gsc-icon">🧠</div>
+        <div class="gsc-name">Memory Match</div>
+        <div class="gsc-desc">Flip &amp; remember</div>
+      </div>
+    </div>
+
+    <div class="game-area">
+      <!-- TTT -->
+      <div id="panel-ttt" class="game-panel active">
+        <div class="ttt-layout">
+          <div>
+            <div class="ttt-status-bar"><div class="ttt-dot" id="tttDot"></div><span id="tttStatus">Player X's Turn</span></div>
+            <div class="ttt-grid" id="tttGrid"></div>
+          </div>
+          <div style="flex:1;min-width:190px">
+            <div class="score-panel">
+              <div class="spr"><span style="font-weight:600">Player X</span><span class="snum r" id="sX">0</span></div>
+              <div class="spr"><span style="font-weight:600">Player O</span><span class="snum b" id="sO">0</span></div>
+              <div class="spr"><span style="font-weight:600">Draws</span><span class="snum g" id="sD">0</span></div>
+            </div>
+            <button class="btn-ink" onclick="resetTTT()">New Game</button>
+            <button class="btn-outline" onclick="submitScore('Tic Tac Toe',parseInt(document.getElementById('sX').textContent)*100)">Submit Score</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- REACTION -->
+      <div id="panel-reaction" class="game-panel">
+        <div class="reaction-wrap">
+          <div class="rpad idle" id="rPad" onclick="handleReaction()">
+            <div class="rp-icon" id="rIcon">⏱️</div>
+            <div class="rp-msg" id="rMsg">Click to begin</div>
+            <div class="rp-sub" id="rSub">Test your reflexes</div>
+            <div class="rp-time" id="rTime" style="display:none"></div>
+          </div>
+          <div class="rhist" id="rHist"></div>
+          <div class="rstats">
+            <div class="rst"><div class="rst-val" id="rBest">—</div><div class="rst-label">Best (ms)</div></div>
+            <div class="rst"><div class="rst-val" id="rAvg">—</div><div class="rst-label">Avg (ms)</div></div>
+            <div class="rst"><div class="rst-val" id="rAtt">0</div><div class="rst-label">Attempts</div></div>
+          </div>
+          <div style="margin-top:1rem"><button class="btn-outline" onclick="submitReactionScore()">Submit Best Score</button></div>
+        </div>
+      </div>
+
+      <!-- MEMORY -->
+      <div id="panel-memory" class="game-panel">
+        <div class="mem-controls">
+          <div class="mstat"><div class="mstat-val" id="mMoves">0</div><div class="mstat-label">Moves</div></div>
+          <div class="mstat"><div class="mstat-val" id="mMatches">0</div><div class="mstat-label">Matches</div></div>
+          <div class="mstat"><div class="mstat-val" id="mTime">0s</div><div class="mstat-label">Time</div></div>
+          <button class="btn-ink" style="width:auto;padding:0.5rem 1rem;font-size:0.74rem" onclick="initMemory()">New Game</button>
+        </div>
+        <div class="mem-board" id="mBoard"></div>
+        <div style="margin-top:1rem"><button class="btn-outline" onclick="submitMemoryScore()">Submit Score</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ LEADERBOARD ══════ -->
+<div id="page-leaderboard" class="page">
+  <div class="lb-wrap">
+    <div class="lb-header">
+      <div class="lb-title">Leaderboard</div>
+      <div class="lb-tabs">
+        <button class="lbt active" onclick="filterLB('all',this)">All</button>
+        <button class="lbt" onclick="filterLB('Tic Tac Toe',this)">Tic Tac Toe</button>
+        <button class="lbt" onclick="filterLB('Reaction Test',this)">Reaction</button>
+        <button class="lbt" onclick="filterLB('Memory Match',this)">Memory</button>
+      </div>
+    </div>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr><th style="width:60px;text-align:center">#</th><th>Player</th><th>Game</th><th>Score</th><th>Date</th></tr></thead>
+        <tbody id="lbBody"></tbody>
+      </table>
+    </div>
+    <div class="lb-form-wrap">
+      <div class="lb-form-title">Submit a Score</div>
+      <div class="lb-form-row">
+        <div class="lfg"><label class="lfl">Name</label><input type="text" class="lfi" id="lbName" placeholder="Your gamer tag" maxlength="18"></div>
+        <div class="lfg"><label class="lfl">Game</label><select class="lfs" id="lbGame"><option>Tic Tac Toe</option><option>Reaction Test</option><option>Memory Match</option></select></div>
+        <div class="lfg" style="max-width:130px"><label class="lfl">Score</label><input type="number" class="lfi" id="lbScoreInput" placeholder="0" min="0"></div>
+        <button class="lbsubmit" onclick="addManualScore()">+ Add Entry</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ FORUM ══════ -->
+<div id="page-forum" class="page">
+  <div class="forum-wrap">
+    <div class="section-head" style="margin-bottom:1.5rem"><span class="section-head-label">Community Forum</span></div>
+    <div class="forum-layout">
+      <div id="forumThreads"></div>
+      <div>
+        <div class="sidebar-widget">
+          <div class="sidebar-widget-head">Active Topics</div>
+          <div id="activeTopics"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ ARTICLE ══════ -->
+<div id="page-article" class="page">
+  <div class="article-back">
+    <button class="back-btn" id="articleBackBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back
+    </button>
+  </div>
+  <div class="article-hero-banner" id="articleHeroBanner"></div>
+  <div class="article-page-wrap">
+    <div class="article-page-header">
+      <div class="article-page-cats" id="articleCats"></div>
+      <h1 class="article-page-title" id="articleTitle"></h1>
+      <p class="article-page-dek" id="articleDek"></p>
+      <div class="article-page-byline">
+        <div class="author-avatar" id="articleAvatar"></div>
+        <div class="author-info">
+          <div class="author-name" id="articleAuthor"></div>
+          <div class="author-meta" id="articleMeta"></div>
+        </div>
+      </div>
+    </div>
+    <div class="article-body" id="articleBody"></div>
+    <div class="article-tags" id="articleTags"></div>
+    <div class="related-section">
+      <div class="related-title">More Stories</div>
+      <div class="related-grid" id="relatedGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fi">
+    <div class="fl">NEXUS<em>.GG</em></div>
+    <div class="ftag">Gaming culture, news, reviews, and more.</div>
+    <div class="fg">
+      <div><div class="fct">News</div><ul class="flinks"><li><a href="#">Reviews</a></li><li><a href="#">Updates</a></li><li><a href="#">Esports</a></li><li><a href="#">Features</a></li></ul></div>
+      <div><div class="fct">Games</div><ul class="flinks"><li><a href="#">Tic Tac Toe</a></li><li><a href="#">Reaction Test</a></li><li><a href="#">Memory Match</a></li><li><a href="#">Leaderboard</a></li></ul></div>
+      <div><div class="fct">Company</div><ul class="flinks"><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Advertise</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><div class="fct">Legal</div><ul class="flinks"><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#">Cookie Settings</a></li></ul></div>
+    </div>
+    <div class="fb">
+      <span>© 2025 NEXUS.GG · ITM Skills University · B.Tech CSE 2025-29</span>
+      <span>Built with HTML5, CSS3, JavaScript &amp; WebGL (LiquidEther)</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toast">
+  <div class="toast-box">
+    <div class="toast-title" id="toastTitle"></div>
+    <div class="toast-msg" id="toastMsg"></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
